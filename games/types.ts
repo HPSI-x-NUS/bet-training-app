@@ -95,7 +95,7 @@ export interface FlankerConfig extends FixedDurationGameConfig {
   responseMapping: Record<ResponseKey, string>;
 }
 
-export interface GoNoGoConfig extends FixedTrialGameConfig {
+export interface GoNoGoConfig extends FixedDurationGameConfig {
   gameId: "go-no-go";
 
   // Typically approximately 0.75.

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   getCognitiveSessionHistoryContext,
   toFlankerSessionHistoryItem,
+  toGoNoGoSessionHistoryItem,
   toStroopSessionHistoryItem,
   type CognitiveSessionHistoryRow,
 } from "./cognitive-session-history";
@@ -67,6 +68,26 @@ const flankerSession = toFlankerSessionHistoryItem({
 assert.equal(flankerSession?.gameId, "flanker");
 assert.equal(flankerSession?.congruentAccuracy, 94.4);
 assert.equal(flankerSession?.flankerInterferenceMs, 71.5);
+
+const goNoGoSession = toGoNoGoSessionHistoryItem({
+  ...validStroopRow,
+  game_id: "go-no-go",
+  metrics: {
+    totalTrials: 96,
+    accuracy: 84.4,
+    meanReactionTimeMs: 513.1,
+    additionalMetrics: {
+      commissionErrors: 4,
+      omissionErrors: 5,
+      commissionErrorRate: 16.7,
+      omissionErrorRate: 6.9,
+    },
+  },
+});
+
+assert.equal(goNoGoSession?.gameId, "go-no-go");
+assert.equal(goNoGoSession?.commissionErrors, 4);
+assert.equal(goNoGoSession?.commissionErrorRate, 16.7);
 
 assert.equal(
   toStroopSessionHistoryItem({

@@ -13,8 +13,8 @@ different tasks or protocol versions.
 ## Prototype scope
 
 - Athlete authentication and role-based access through Supabase.
-- Timed Stroop, visual-position 2-Back, and visual-arrow Flanker training
-  sessions.
+- Timed Stroop, visual-position 2-Back, visual-arrow Flanker, and planned
+  Go/No-Go training sessions.
 - Idempotent session saving and per-trial data storage.
 - Separate scientific performance measures and gamification values such as
   Session Score, XP, levels, streaks, and daily goals.
@@ -23,8 +23,8 @@ different tasks or protocol versions.
 - Responsive desktop and mobile browser UI, including installable web-app
   metadata.
 
-Go/No-Go is registered as future work. Flanker is in development and requires
-its migration below before a local or deployed save can succeed.
+Go/No-Go is registered as future work. Flanker requires its migration below
+before a local or deployed save can succeed.
 
 ## Task specifications
 
@@ -73,7 +73,7 @@ correct rejections, hit rate, false-alarm rate, and log-linear-corrected
 **d-prime**. A non-response on a non-target is a correct rejection; it does not
 produce success feedback because no response occurred.
 
-### Timed visual-arrow Flanker — protocol v1.0.0 (in development)
+### Timed visual-arrow Flanker — protocol v1.0.0
 
 **Purpose:** a selective-attention training task. Select the direction of the
 centre arrow while ignoring the surrounding arrows.
@@ -99,6 +99,29 @@ assessment. Its fixed three-minute session and trial-by-trial green/red
 feedback support gameplay and may influence subsequent responses. Any future
 research-style variant must receive a new protocol version and remain separate
 from this history in Progress.
+
+### Timed Go/No-Go — protocol v1.0.0
+
+**Purpose:** a response-inhibition training task. Respond to each frequent Go
+stimulus and withhold a response to each infrequent No-Go stimulus.
+
+| Parameter | Specification |
+| --- | --- |
+| Session mode | Fixed duration |
+| Session duration | 4 minutes (240,000 ms) |
+| Response window | 2,000 ms |
+| Trial boundary | 2,500 ms from one stimulus onset to the next |
+| Stimuli | Green circle (Go); red circle (No-Go) |
+| Trial schedule | Balanced eight-trial blocks: six Go and two No-Go trials (75% Go) |
+| Response | A single response control or Space/Enter for Go; withhold for No-Go |
+| Feedback | Correct Go response: green; incorrect response: red; correct withholding remains neutral |
+
+Scientific measures will include accuracy, average correct Go reaction time,
+commission-error rate (responses on No-Go trials), and omission-error rate
+(missed Go trials). A correct No-Go withholding is not a timeout. The
+four-minute duration produces about 96 trials, including approximately 24
+No-Go trials, to provide a more stable descriptive commission-error rate than
+a three-minute session at the same 75/25 balance.
 
 ## Interpreting progress
 
@@ -161,10 +184,11 @@ local source-code run needs Supabase environment values.
    supabase/migrations/202611250003_allow_no_response_correct_answers.sql
    supabase/migrations/202611250004_allow_correct_rejections.sql
    supabase/migrations/202612020001_add_flanker_protocol.sql
+   supabase/migrations/202612030001_add_go_no_go_protocol.sql
    ```
 
-The N-Back and Flanker migrations are required for their respective session
-saving.
+The N-Back, Flanker, and Go/No-Go migrations are required for their respective
+session saving.
 
 ### Run on a computer
 
@@ -258,5 +282,6 @@ npm run test:session-history
 npm run test:nback-logic
 npm run test:nback-statistics
 npm run test:flanker-protocol
+npm run test:go-no-go-protocol
 npm run build
 ```

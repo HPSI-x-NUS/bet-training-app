@@ -54,7 +54,7 @@ export const gameRegistry = {
       "Practise response inhibition by reacting to Go signals and withholding responses to No-Go signals.",
     category: "Response Inhibition",
     durationMinutes: 4,
-    available: false,
+    available: true,
   },
 } satisfies Record<GameId, GameDefinition>;
 

@@ -1,8 +1,10 @@
 import {
   getFlankerSessionHistory,
+  getGoNoGoSessionHistory,
   getNBackSessionHistory,
   getStroopSessionHistory,
   type FlankerSessionHistoryItem,
+  type GoNoGoSessionHistoryItem,
   type NBackSessionHistoryItem,
   type StroopSessionHistoryItem,
 } from "@/lib/cognitive-session-history";
@@ -28,12 +30,18 @@ export const cognitiveTaskAdapters = [
     label: "Flanker",
     loadSessions: getFlankerSessionHistory,
   } satisfies CognitiveTaskAdapter<FlankerSessionHistoryItem>,
+  {
+    gameId: "go-no-go",
+    label: "Go/No-Go",
+    loadSessions: getGoNoGoSessionHistory,
+  } satisfies CognitiveTaskAdapter<GoNoGoSessionHistoryItem>,
 ] as const;
 
 export type SavedProgressTask =
   | SavedCognitiveTask<StroopSessionHistoryItem>
   | SavedCognitiveTask<NBackSessionHistoryItem>
-  | SavedCognitiveTask<FlankerSessionHistoryItem>;
+  | SavedCognitiveTask<FlankerSessionHistoryItem>
+  | SavedCognitiveTask<GoNoGoSessionHistoryItem>;
 
 /**
  * The Progress page only exposes cognitive tasks with real saved sessions.

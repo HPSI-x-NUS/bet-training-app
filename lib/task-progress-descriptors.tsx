@@ -6,6 +6,7 @@ import { Timer } from "lucide-react";
 import type { CognitiveHistorySession } from "@/cognitive-history/types";
 import type {
   FlankerSessionHistoryItem,
+  GoNoGoSessionHistoryItem,
   NBackSessionHistoryItem,
   StroopSessionHistoryItem,
 } from "@/lib/cognitive-session-history";
@@ -31,7 +32,7 @@ const formatMilliseconds = (value: number | null) =>
  * cards remain centralised in TaskProgressFramework.
  */
 export interface TaskProgressDescriptor {
-  gameId: "stroop" | "n-back" | "flanker";
+  gameId: "stroop" | "n-back" | "flanker" | "go-no-go";
   label: string;
   trendProtocolLabel: string;
   trendMetrics: TaskMetric<CognitiveHistorySession>[];
@@ -52,6 +53,10 @@ function asNBackSession(session: CognitiveHistorySession) {
 
 function asFlankerSession(session: CognitiveHistorySession) {
   return session as FlankerSessionHistoryItem;
+}
+
+function asGoNoGoSession(session: CognitiveHistorySession) {
+  return session as GoNoGoSessionHistoryItem;
 }
 
 function StroopContext({ session }: { session: StroopSessionHistoryItem }) {
@@ -269,10 +274,59 @@ const flankerDescriptor: TaskProgressDescriptor = {
   ],
 };
 
+const goNoGoDescriptor: TaskProgressDescriptor = {
+  gameId: "go-no-go",
+  label: "Go/No-Go",
+  trendProtocolLabel: "4-minute timed Go/No-Go",
+  getSessionProtocolLabel: () => "4-minute timed Go/No-Go",
+  trendMetrics: [
+    {
+      id: "accuracy",
+      label: "Accuracy",
+      value: (session) => asGoNoGoSession(session).accuracy,
+      format: (value) => `${value.toFixed(1)}%`,
+      favourable: "higher",
+    },
+    {
+      id: "meanReactionTimeMs",
+      label: "Average Go RT",
+      value: (session) => asGoNoGoSession(session).meanReactionTimeMs,
+      format: (value) => `${Math.round(value)} ms`,
+      favourable: "lower",
+    },
+    {
+      id: "commissionErrorRate",
+      label: "Commission-error rate",
+      value: (session) => asGoNoGoSession(session).commissionErrorRate,
+      format: (value) => `${value.toFixed(1)}%`,
+      favourable: "lower",
+    },
+  ],
+  cardMetrics: [
+    {
+      label: "Accuracy",
+      value: (session) => `${formatNumber(asGoNoGoSession(session).accuracy)}%`,
+    },
+    {
+      label: "Average Go RT",
+      value: (session) => formatMilliseconds(asGoNoGoSession(session).meanReactionTimeMs),
+    },
+    {
+      label: "Commission errors",
+      value: (session) => String(asGoNoGoSession(session).commissionErrors ?? "N/A"),
+    },
+    {
+      label: "Omission errors",
+      value: (session) => String(asGoNoGoSession(session).omissionErrors ?? "N/A"),
+    },
+  ],
+};
+
 export const taskProgressDescriptors = [
   stroopDescriptor,
   nBackDescriptor,
   flankerDescriptor,
+  goNoGoDescriptor,
 ] as const;
 
 export function getTaskProgressDescriptor(gameId: string) {
