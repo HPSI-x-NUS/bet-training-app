@@ -1,7 +1,7 @@
 # BET Training
 
 BET Training is a responsive cognitive-training capstone prototype. It provides
-two browser-based tasks, stores completed sessions in Supabase, and presents
+four browser-based tasks, stores completed sessions in Supabase, and presents
 task-specific progress without ranking or combining cognitive performance across
 different tasks or protocol versions.
 
@@ -13,8 +13,8 @@ different tasks or protocol versions.
 ## Prototype scope
 
 - Athlete authentication and role-based access through Supabase.
-- Timed Stroop, visual-position 2-Back, visual-arrow Flanker, and planned
-  Go/No-Go training sessions.
+- Timed Stroop, visual-position 2-Back, visual-arrow Flanker, and Go/No-Go
+  training sessions.
 - Idempotent session saving and per-trial data storage.
 - Separate scientific performance measures and gamification values such as
   Session Score, XP, levels, streaks, and daily goals.
@@ -23,8 +23,21 @@ different tasks or protocol versions.
 - Responsive desktop and mobile browser UI, including installable web-app
   metadata.
 
-Go/No-Go is registered as future work. Flanker requires its migration below
-before a local or deployed save can succeed.
+Each task uses an independently versioned protocol, task-specific metrics, and
+its own saved-session history and trends.
+
+## v1.1.0 release notes
+
+- Adds the four-minute timed Go/No-Go response-inhibition task.
+- Adds green Go and red No-Go circle cues, keyboard and on-screen response
+  controls, and neutral feedback for correct withholding.
+- Adds canonical Go/No-Go saving, quality context, Progress trends, and session
+  history cards.
+- Completes the initial four-task prototype: Stroop, 2-Back, Flanker, and
+  Go/No-Go.
+
+The deployed prototype is available at
+[bet-training-app.vercel.app](https://bet-training-app.vercel.app/).
 
 ## Task specifications
 
@@ -90,7 +103,7 @@ centre arrow while ignoring the surrounding arrows.
 | Feedback | Correct response: 300 ms green; incorrect response: 400 ms red; remaining interval: central `+` fixation point |
 
 The completed-trial count can vary because the session ends at the fixed
-three-minute deadline. Planned scientific measures are accuracy, average
+three-minute deadline. Saved scientific measures are accuracy, average
 correct reaction time, congruent/incongruent accuracy, and **Flanker
 interference** (mean correct incongruent RT minus mean correct congruent RT).
 
@@ -126,7 +139,7 @@ a three-minute session at the same 75/25 balance.
 ## Interpreting progress
 
 Progress remains task- and protocol-specific. BET Training never compares,
-ranks, or combines Stroop and N-Back performance, and it does not combine
+ranks, or combines performance across Stroop, 2-Back, Flanker, Go/No-Go, or
 protocol versions in one trend. Session Score, XP, levels, streaks, and daily
 goals are gamification values, not scientific cognitive measures.
 
@@ -249,18 +262,20 @@ Vercel is the simplest deployment option for this Next.js app:
 
 Never commit `.env.local` or Supabase keys.
 
-## v1.0 release checklist
+## v1.1.0 release checklist
 
-- [ ] All six Supabase migrations have run in the production project.
+- [ ] All seven Supabase migrations have run in the production project.
 - [ ] `npm run build` succeeds.
-- [ ] Focused Stroop, N-Back, session-history, and trend tests pass.
-- [ ] Desktop check: sign in, complete both tasks, save results, and view
-      Progress.
-- [ ] Mobile check: navigation, game controls, result cards, Progress filters,
-      and add-to-home-screen behaviour work on a real phone.
+- [ ] Focused task, session-history, quality, and Progress tests pass.
+- [ ] Desktop check: sign in, complete and save each of the four tasks, and
+      confirm task-specific Progress history.
+- [ ] Mobile check: navigation, controls, result cards, Progress filters, and
+      add-to-home-screen behaviour work on a real phone.
 - [ ] Production Supabase environment values are configured.
-- [ ] README, task specifications, disclaimer, and known limitations are
-      reviewed.
+- [ ] The Vercel deployment for the `main` branch is Ready and has been checked
+      at the production URL.
+- [ ] README, task specifications, disclaimer, release notes, and known
+      limitations are reviewed.
 
 ## Known limitations
 
@@ -268,7 +283,8 @@ Never commit `.env.local` or Supabase keys.
   browser, focus, and network conditions.
 - The installable web prototype is online-first; it does not provide offline
   authenticated training or data synchronisation.
-- Flanker session saving requires its in-development migration to be applied.
+- Each task's corresponding Supabase migration must be applied before that task
+  can save sessions.
 - Results are descriptive and must not be interpreted as clinical assessments.
 
 ## Useful commands
