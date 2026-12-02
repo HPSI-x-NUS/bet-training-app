@@ -1,10 +1,9 @@
 import { EmptyProgressState } from "@/components/athlete/progress-explorer";
 import { MultiTaskProgress } from "@/components/athlete/multi-task-progress";
-import { getNBackSessionHistory, getStroopSessionHistory } from "@/lib/cognitive-session-history";
+import { getTasksWithSavedSessions } from "@/cognitive-history/facade";
 
 export default async function ProgressPage() {
-  const [stroopSessions, nBackSessions] = await Promise.all([getStroopSessionHistory(), getNBackSessionHistory()]);
-  const hasSessions = stroopSessions.length > 0 || nBackSessions.length > 0;
+  const tasks = await getTasksWithSavedSessions();
 
   return (
     <section className="mx-auto max-w-5xl p-6 md:p-10">
@@ -22,10 +21,10 @@ export default async function ProgressPage() {
         </p>
       </div>
 
-      {!hasSessions ? (
+      {tasks.length === 0 ? (
         <EmptyProgressState />
       ) : (
-        <MultiTaskProgress stroopSessions={stroopSessions} nBackSessions={nBackSessions} />
+        <MultiTaskProgress tasks={tasks} />
       )}
     </section>
   );

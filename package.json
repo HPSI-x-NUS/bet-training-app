@@ -9,6 +9,7 @@
     "test:quality-notes": "tsx lib/test-session-quality-notes.ts",
     "test:session-trends": "tsx lib/test-stroop-session-trends.ts",
     "test:session-history": "tsx lib/test-cognitive-session-history.ts",
+    "test:progress-descriptors": "tsx lib/test-task-progress-descriptors.ts",
     "test:nback-logic": "tsx games/n-back/test-logic.ts",
     "test:nback-statistics": "tsx games/n-back/test-statistics.ts"
   },
