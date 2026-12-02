@@ -45,7 +45,7 @@ export const gameRegistry = {
       "Focus on a central target while ignoring surrounding distractions.",
     category: "Selective Attention",
     durationMinutes: 3,
-    available: false,
+    available: true,
   },
   "go-no-go": {
     id: "go-no-go",

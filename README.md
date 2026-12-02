@@ -13,7 +13,8 @@ different tasks or protocol versions.
 ## Prototype scope
 
 - Athlete authentication and role-based access through Supabase.
-- Timed Stroop and visual-position 2-Back training sessions.
+- Timed Stroop, visual-position 2-Back, and visual-arrow Flanker training
+  sessions.
 - Idempotent session saving and per-trial data storage.
 - Separate scientific performance measures and gamification values such as
   Session Score, XP, levels, streaks, and daily goals.
@@ -22,8 +23,8 @@ different tasks or protocol versions.
 - Responsive desktop and mobile browser UI, including installable web-app
   metadata.
 
-The Flanker and Go/No-Go tasks are registered as future work; they are not part
-of this v1.0 prototype release.
+Go/No-Go is registered as future work. Flanker is in development and requires
+its migration below before a local or deployed save can succeed.
 
 ## Task specifications
 
@@ -71,6 +72,33 @@ completed trials, accuracy, mean hit reaction time, hits, misses, false alarms,
 correct rejections, hit rate, false-alarm rate, and log-linear-corrected
 **d-prime**. A non-response on a non-target is a correct rejection; it does not
 produce success feedback because no response occurred.
+
+### Timed visual-arrow Flanker — protocol v1.0.0 (in development)
+
+**Purpose:** a selective-attention training task. Select the direction of the
+centre arrow while ignoring the surrounding arrows.
+
+| Parameter | Specification |
+| --- | --- |
+| Session mode | Fixed duration |
+| Session duration | 3 minutes (180,000 ms) |
+| Response window | 2,000 ms |
+| Trial boundary | 2,500 ms from one stimulus onset to the next |
+| Stimuli | Five left/right arrows; the centre arrow is the target |
+| Congruency schedule | Balanced eight-trial blocks: 50% congruent and 50% incongruent, with equal left/right targets |
+| Response | Left/Right arrow keys or the matching on-screen control |
+| Feedback | Correct response: 300 ms green; incorrect response: 400 ms red; remaining interval: central `+` fixation point |
+
+The completed-trial count can vary because the session ends at the fixed
+three-minute deadline. Planned scientific measures are accuracy, average
+correct reaction time, congruent/incongruent accuracy, and **Flanker
+interference** (mean correct incongruent RT minus mean correct congruent RT).
+
+This is a **training protocol**, not a canonical research or clinical Flanker
+assessment. Its fixed three-minute session and trial-by-trial green/red
+feedback support gameplay and may influence subsequent responses. Any future
+research-style variant must receive a new protocol version and remain separate
+from this history in Progress.
 
 ## Interpreting progress
 
@@ -132,9 +160,11 @@ local source-code run needs Supabase environment values.
    supabase/migrations/202611250002_add_n_back_protocol.sql
    supabase/migrations/202611250003_allow_no_response_correct_answers.sql
    supabase/migrations/202611250004_allow_correct_rejections.sql
+   supabase/migrations/202612020001_add_flanker_protocol.sql
    ```
 
-The N-Back migrations are required for successful 2-Back session saving.
+The N-Back and Flanker migrations are required for their respective session
+saving.
 
 ### Run on a computer
 
@@ -197,7 +227,7 @@ Never commit `.env.local` or Supabase keys.
 
 ## v1.0 release checklist
 
-- [ ] All five Supabase migrations have run in the production project.
+- [ ] All six Supabase migrations have run in the production project.
 - [ ] `npm run build` succeeds.
 - [ ] Focused Stroop, N-Back, session-history, and trend tests pass.
 - [ ] Desktop check: sign in, complete both tasks, save results, and view
@@ -214,7 +244,7 @@ Never commit `.env.local` or Supabase keys.
   browser, focus, and network conditions.
 - The installable web prototype is online-first; it does not provide offline
   authenticated training or data synchronisation.
-- Only Stroop and visual-position 2-Back have saved-session history in v1.0.
+- Flanker session saving requires its in-development migration to be applied.
 - Results are descriptive and must not be interpreted as clinical assessments.
 
 ## Useful commands
@@ -227,5 +257,6 @@ npm run test:session-trends
 npm run test:session-history
 npm run test:nback-logic
 npm run test:nback-statistics
+npm run test:flanker-protocol
 npm run build
 ```

@@ -4,6 +4,7 @@ import { getTaskProgressDescriptor } from "./task-progress-descriptors";
 
 const stroop = getTaskProgressDescriptor("stroop");
 const nBack = getTaskProgressDescriptor("n-back");
+const flanker = getTaskProgressDescriptor("flanker");
 
 assert.equal(stroop?.label, "Stroop");
 assert.equal(stroop?.trendProtocolLabel, "3-minute timed Stroop");
@@ -18,6 +19,13 @@ assert.deepEqual(
   ["accuracy", "dPrime", "falseAlarmRate"]
 );
 
-assert.equal(getTaskProgressDescriptor("flanker"), undefined);
+assert.equal(flanker?.label, "Flanker");
+assert.equal(flanker?.trendProtocolLabel, "3-minute timed Flanker");
+assert.deepEqual(
+  flanker?.trendMetrics.map((metric) => metric.id),
+  ["accuracy", "meanReactionTimeMs", "flankerInterferenceMs"]
+);
+
+assert.equal(getTaskProgressDescriptor("go-no-go"), undefined);
 
 console.info("Task Progress descriptor tests passed.");

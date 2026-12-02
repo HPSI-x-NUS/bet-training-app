@@ -88,7 +88,7 @@ export interface NBackConfig extends FixedDurationGameConfig {
   feedbackIncorrectMs: number;
 }
 
-export interface FlankerConfig extends FixedTrialGameConfig {
+export interface FlankerConfig extends FixedDurationGameConfig {
   gameId: "flanker";
   incongruentProportion: number;
 

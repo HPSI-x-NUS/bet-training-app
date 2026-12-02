@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 
 import {
   getCognitiveSessionHistoryContext,
+  toFlankerSessionHistoryItem,
   toStroopSessionHistoryItem,
   type CognitiveSessionHistoryRow,
 } from "./cognitive-session-history";
@@ -47,6 +48,25 @@ assert.equal(stroopSession?.gameId, "stroop");
 assert.equal(stroopSession?.accuracy, 78.2);
 assert.equal(stroopSession?.timeoutTrials, 3);
 assert.equal(stroopSession?.stroopInterferenceMs, 87.1);
+
+const flankerSession = toFlankerSessionHistoryItem({
+  ...validStroopRow,
+  game_id: "flanker",
+  metrics: {
+    totalTrials: 72,
+    accuracy: 88.9,
+    meanReactionTimeMs: 541.2,
+    additionalMetrics: {
+      congruentAccuracy: 94.4,
+      incongruentAccuracy: 83.3,
+      flankerInterferenceMs: 71.5,
+    },
+  },
+});
+
+assert.equal(flankerSession?.gameId, "flanker");
+assert.equal(flankerSession?.congruentAccuracy, 94.4);
+assert.equal(flankerSession?.flankerInterferenceMs, 71.5);
 
 assert.equal(
   toStroopSessionHistoryItem({

@@ -5,6 +5,7 @@ import { Timer } from "lucide-react";
 
 import type { CognitiveHistorySession } from "@/cognitive-history/types";
 import type {
+  FlankerSessionHistoryItem,
   NBackSessionHistoryItem,
   StroopSessionHistoryItem,
 } from "@/lib/cognitive-session-history";
@@ -30,7 +31,7 @@ const formatMilliseconds = (value: number | null) =>
  * cards remain centralised in TaskProgressFramework.
  */
 export interface TaskProgressDescriptor {
-  gameId: "stroop" | "n-back";
+  gameId: "stroop" | "n-back" | "flanker";
   label: string;
   trendProtocolLabel: string;
   trendMetrics: TaskMetric<CognitiveHistorySession>[];
@@ -47,6 +48,10 @@ function asStroopSession(session: CognitiveHistorySession) {
 
 function asNBackSession(session: CognitiveHistorySession) {
   return session as NBackSessionHistoryItem;
+}
+
+function asFlankerSession(session: CognitiveHistorySession) {
+  return session as FlankerSessionHistoryItem;
 }
 
 function StroopContext({ session }: { session: StroopSessionHistoryItem }) {
@@ -213,9 +218,61 @@ const nBackDescriptor: TaskProgressDescriptor = {
   ],
 };
 
+const flankerDescriptor: TaskProgressDescriptor = {
+  gameId: "flanker",
+  label: "Flanker",
+  trendProtocolLabel: "3-minute timed Flanker",
+  getSessionProtocolLabel: () => "3-minute timed Flanker",
+  trendMetrics: [
+    {
+      id: "accuracy",
+      label: "Accuracy",
+      value: (session) => asFlankerSession(session).accuracy,
+      format: (value) => `${value.toFixed(1)}%`,
+      favourable: "higher",
+    },
+    {
+      id: "meanReactionTimeMs",
+      label: "Average RT",
+      value: (session) => asFlankerSession(session).meanReactionTimeMs,
+      format: (value) => `${Math.round(value)} ms`,
+      favourable: "lower",
+    },
+    {
+      id: "flankerInterferenceMs",
+      label: "Flanker interference",
+      value: (session) => asFlankerSession(session).flankerInterferenceMs,
+      format: (value) => `${Math.round(value)} ms`,
+      favourable: "lower",
+    },
+  ],
+  cardMetrics: [
+    {
+      label: "Accuracy",
+      value: (session) => `${formatNumber(asFlankerSession(session).accuracy)}%`,
+    },
+    {
+      label: "Average RT",
+      value: (session) =>
+        formatMilliseconds(asFlankerSession(session).meanReactionTimeMs),
+    },
+    {
+      label: "Congruent accuracy",
+      value: (session) =>
+        `${formatNumber(asFlankerSession(session).congruentAccuracy)}%`,
+    },
+    {
+      label: "Incongruent accuracy",
+      value: (session) =>
+        `${formatNumber(asFlankerSession(session).incongruentAccuracy)}%`,
+    },
+  ],
+};
+
 export const taskProgressDescriptors = [
   stroopDescriptor,
   nBackDescriptor,
+  flankerDescriptor,
 ] as const;
 
 export function getTaskProgressDescriptor(gameId: string) {

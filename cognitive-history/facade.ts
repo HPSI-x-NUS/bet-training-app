@@ -1,6 +1,8 @@
 import {
+  getFlankerSessionHistory,
   getNBackSessionHistory,
   getStroopSessionHistory,
+  type FlankerSessionHistoryItem,
   type NBackSessionHistoryItem,
   type StroopSessionHistoryItem,
 } from "@/lib/cognitive-session-history";
@@ -21,11 +23,17 @@ export const cognitiveTaskAdapters = [
     label: "N-Back",
     loadSessions: getNBackSessionHistory,
   } satisfies CognitiveTaskAdapter<NBackSessionHistoryItem>,
+  {
+    gameId: "flanker",
+    label: "Flanker",
+    loadSessions: getFlankerSessionHistory,
+  } satisfies CognitiveTaskAdapter<FlankerSessionHistoryItem>,
 ] as const;
 
 export type SavedProgressTask =
   | SavedCognitiveTask<StroopSessionHistoryItem>
-  | SavedCognitiveTask<NBackSessionHistoryItem>;
+  | SavedCognitiveTask<NBackSessionHistoryItem>
+  | SavedCognitiveTask<FlankerSessionHistoryItem>;
 
 /**
  * The Progress page only exposes cognitive tasks with real saved sessions.

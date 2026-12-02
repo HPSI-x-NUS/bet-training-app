@@ -37,6 +37,7 @@ export interface StroopSessionHistoryItem
   stroopInterferenceMs: number | null;
 }
 export interface NBackSessionHistoryItem extends CognitiveSessionHistoryContext { gameId: "n-back"; totalTrials: number | null; accuracy: number | null; meanReactionTimeMs: number | null; hits: number | null; targetTrials: number | null; falseAlarms: number | null; hitRate: number | null; falseAlarmRate: number | null; dPrime: number | null; }
+export interface FlankerSessionHistoryItem extends CognitiveSessionHistoryContext { gameId: "flanker"; totalTrials: number | null; accuracy: number | null; meanReactionTimeMs: number | null; congruentAccuracy: number | null; incongruentAccuracy: number | null; flankerInterferenceMs: number | null; }
 
 type JsonRecord = Record<string, unknown>;
 
@@ -161,6 +162,7 @@ export function toStroopSessionHistoryItem(
   };
 }
 export function toNBackSessionHistoryItem(session: CognitiveSessionHistoryRow): NBackSessionHistoryItem | null { const context = getCognitiveSessionHistoryContext(session); if (context?.gameId !== "n-back") return null; const metrics = isJsonRecord(session.metrics) ? session.metrics : {}; const additional = isJsonRecord(metrics.additionalMetrics) ? metrics.additionalMetrics : {}; return { ...context, gameId: "n-back", totalTrials: getNumber(metrics.totalTrials), accuracy: getNumber(metrics.accuracy), meanReactionTimeMs: getNumber(metrics.meanReactionTimeMs), hits: getNumber(additional.hits), targetTrials: getNumber(additional.targetTrials), falseAlarms: getNumber(additional.falseAlarms), hitRate: getNumber(additional.hitRate), falseAlarmRate: getNumber(additional.falseAlarmRate), dPrime: getNumber(additional.dPrime) }; }
+export function toFlankerSessionHistoryItem(session: CognitiveSessionHistoryRow): FlankerSessionHistoryItem | null { const context = getCognitiveSessionHistoryContext(session); if (context?.gameId !== "flanker") return null; const metrics = isJsonRecord(session.metrics) ? session.metrics : {}; const additional = isJsonRecord(metrics.additionalMetrics) ? metrics.additionalMetrics : {}; return { ...context, gameId: "flanker", totalTrials: getNumber(metrics.totalTrials), accuracy: getNumber(metrics.accuracy), meanReactionTimeMs: getNumber(metrics.meanReactionTimeMs), congruentAccuracy: getNumber(additional.congruentAccuracy), incongruentAccuracy: getNumber(additional.incongruentAccuracy), flankerInterferenceMs: getNumber(additional.flankerInterferenceMs) }; }
 
 /**
  * Shared database boundary for per-game history adapters.
@@ -204,3 +206,4 @@ export async function getStroopSessionHistory(): Promise<
   });
 }
 export async function getNBackSessionHistory(): Promise<NBackSessionHistoryItem[]> { const sessions = await getCompletedCognitiveSessionRows("n-back"); return sessions.flatMap((session) => { const item = toNBackSessionHistoryItem(session); return item === null ? [] : [item]; }); }
+export async function getFlankerSessionHistory(): Promise<FlankerSessionHistoryItem[]> { const sessions = await getCompletedCognitiveSessionRows("flanker"); return sessions.flatMap((session) => { const item = toFlankerSessionHistoryItem(session); return item === null ? [] : [item]; }); }
